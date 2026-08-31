@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sua Segurança Digital - Guia Fácil</title>
+  <style>
+    /* Reset e Variáveis de Tema */
+    :root {
+      --bg-color: #fff0f5;
+      --card-bg: #ffffff;
+      --text-color: #2c3e50;
+      --primary-color: #8c2d52;
+      --primary-hover: #6e203f;
+      --accent-color: #d81b60;
+      --border-color: #f4d3dd;
+      --shadow: 0 4px 12px rgba(140, 45, 82, 0.08);
+      --font-scale: 1;
+    }
+
+    /* Tema de Alto Contraste */
+    body.high-contrast {
+      --bg-color: #000000;
+      --card-bg: #121212;
+      --text-color: #ffffff;
+      --primary-color: #ffff00;
+      --primary-hover: #e6e600;
+      --accent-color: #00ffff;
+      --border-color: #ffffff;
+      --shadow: none;
+    }
+
+    body.high-contrast .btn-primary {
+      color: #000000;
+      font-weight: bold;
+    }
+
+    body.high-contrast .card {
+      border: 3px solid #ffffff;
+    }
+
+    /* Estilos Gerais */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      font-size: calc(18px * var(--font-scale));
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* Acessibilidade - Barra de Ferramentas */
+    .accessibility-bar {
+      background-color: #2c3e50;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .accessibility-bar label {
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .acc-btn {
+      background-color: #ffffff;
+      color: #2c3e50;
+      border: 2px solid #2c3e50;
+      padding: 8px 16px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      min-height: 48px; /* Recomendação para facilitar o toque */
+      min-width: 48px;
+    }
+
+    .acc-btn:hover, .acc-btn:focus {
+      background-color: #e2e8f0;
+      outline: 3px solid #0275d8;
+    }
+
+    /* Cabecalho Principal */
+    header {
+      background-color: var(--primary-color);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      border-bottom: 5px solid var(--accent-color);
+    }
+
+    body.high-contrast header {
+      color: #000000;
+      background-color: var(--primary-color);
+    }
+
+    header h1 {
+      font-size: calc(2.2rem * var(--font-scale));
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: calc(1.2rem * var(--font-scale));
+    }
+
+    /* Container Conteúdo */
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* Seção de Introdução */
+    .intro-box {
+      background-color: var(--card-bg);
+      border-left: 8px solid var(--accent-color);
+      padding: 25px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Cartões de Dicas */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 25px;
+      border: 2px solid var(--border-color);
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+
+    .card-icon {
+      font-size: calc(2.5rem * var(--font-scale));
+    }
+
+    .card-title {
+      font-size: calc(1.5rem * var(--font-scale));
+      color: var(--primary-color);
+    }
+
+    body.high-contrast .card-title {
+      color: var(--primary-color);
+    }
+
+    .card ul {
+      margin-left: 20px;
+      margin-top: 15px;
+    }
+
+    .card li {
+      margin-bottom: 12px;
+    }
+
+    /* Botão de Destaque / Alerta */
+    .alert-box {
+      background-color: #fff3cd;
+      color: #856404;
+      padding: 20px;
+      border-radius: 8px;
+      border: 2px solid #ffeeba;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    body.high-contrast .alert-box {
+      background-color: #333300;
+      color: #ffff00;
+      border-color: #ffff00;
+    }
+
+    /* Rodapé */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 50px;
+      border-top: 2px solid var(--border-color);
+      font-size: calc(1rem * var(--font-scale));
+    }
+
+    /* Ajustes para telas menores */
+    @media (max-width: 600px) {
+      .accessibility-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .acc-btn {
+        width: 100%;
+      }
+    }
+
+    /* Estilos dos Tópicos */
+    .topics-nav {
+      background-color: var(--card-bg);
+      padding: 20px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      margin-bottom: 25px;
+      box-shadow: var(--shadow);
+    }
+
+    .topics-nav h2 {
+      font-size: calc(1.3rem * var(--font-scale));
+      margin-bottom: 15px;
+      color: var(--primary-color);
+    }
+
+    .topic-buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .topic-link-btn {
+      background-color: #ffffff;
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: calc(1rem * var(--font-scale));
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+      transition: all 0.2s;
+    }
+
+    .topic-link-btn:hover, .topic-link-btn:focus {
+      background-color: var(--primary-color);
+      color: #ffffff;
+    }
+
+    body.high-contrast .topic-link-btn {
+      background-color: #000000;
+      color: #ffff00;
+      border-color: #ffff00;
+    }
+
+    body.high-contrast .topic-link-btn:hover {
+      background-color: #ffff00;
+      color: #000000;
+    }
+
+    /* Tópicos Expansíveis (Details/Summary) */
+    .topics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .topic-item {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .topic-summary {
+      padding: 20px;
+      font-size: calc(1.3rem * var(--font-scale));
+      font-weight: bold;
+      color: var(--primary-color);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+
+    .topic-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .topic-title-box {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .topic-status-icon {
+      font-size: 1rem;
+      background-color: var(--border-color);
+      padding: 6px 12px;
+      border-radius: 20px;
+      color: var(--text-color);
+    }
+
+    .topic-body {
+      padding: 20px 25px 25px 25px;
+      border-top: 2px dashed var(--border-color);
+    }
+
+    .topic-body ul {
+      margin-left: 20px;
+      margin-top: 15px;
+    }
+
+    .topic-body li {
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Ferramentas de Acessibilidade -->
+  <nav class="accessibility-bar" aria-label="Ferramentas de Acessibilidade">
+    <span>Opções de Acessibilidade:</span>
+    <div>
+      <button class="acc-btn" onclick="changeFontSize(0.1)" title="Aumentar o tamanho do texto" aria-label="Aumentar tamanho do texto">A+</button>
+      <button class="acc-btn" onclick="changeFontSize(-0.1)" title="Diminuir o tamanho do texto" aria-label="Diminuir tamanho do texto">A-</button>
+      <button class="acc-btn" onclick="resetFontSize()" title="Tamanho do texto normal" aria-label="Restaurar tamanho padrão do texto">Texto Normal</button>
+      <button class="acc-btn" onclick="toggleContrast()" title="Alternar alto contraste" aria-label="Alternar Alto Contraste">Alto Contraste</button>
+    </div>
+  </nav>
+
+  <!-- Cabeçalho -->
+  <header>
+    <h1>Segurança Digital Fácil</h1>
+    <p>Aprenda a usar a internet e o celular com tranquilidade e proteção.</p>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="container">
+
+    <!-- Mensagem de Boas-Vindas -->
+    <section class="intro-box">
+      <h2>Bem-vindo(a)!</h2>
+      <p>A internet nos ajuda a conversar com a família, pagar contas e nos divertir. Clique nos tópicos abaixo para abrir e ler as dicas de segurança de cada assunto.</p>
+    </section>
+
+    <!-- Índice de Navegação por Tópicos -->
+    <nav class="topics-nav" aria-label="Navegação de Tópicos">
+      <h2>Escolha um Tópico:</h2>
+      <div class="topic-buttons-grid">
+        <a href="#topico-1" class="topic-link-btn">📩 Mensagens Suspeitas</a>
+        <a href="#topico-2" class="topic-link-btn">🔑 Senhas Seguras</a>
+        <a href="#topico-3" class="topic-link-btn">🏦 Bancos e PIX</a>
+        <a href="#topico-4" class="topic-link-btn">📞 Ligações Estranhas</a>
+      </div>
+    </nav>
+
+    <!-- Lista de Tópicos de Segurança -->
+    <section class="topics-list">
+
+      <!-- Tópico 1 -->
+      <details class="topic-item" id="topico-1" open>
+        <summary class="topic-summary">
+          <div class="topic-title-box">
+            <span class="card-icon" role="img" aria-label="Ícone de mensagem">📩</span>
+            <span>Tópico 1: Mensagens e Golpes</span>
+          </div>
+          <span class="topic-status-icon">Clique para abrir / fechar</span>
+        </summary>
+        <div class="topic-body">
+          <p>Golpistas costumam enviar mensagens fingindo ser de bancos, familiares ou lojas para pedir dinheiro ou dados.</p>
+          <ul>
+            <li><strong>Se um familiar pedir dinheiro no WhatsApp:</strong> Ligue imediatamente para o número antigo dele para confirmar.</li>
+            <li><strong>Desconfie de prêmios:</strong> Se você recebeu uma mensagem dizendo que ganhou uma promoção que não participou, apague a mensagem.</li>
+            <li><strong>Não clique em links:</strong> Nunca abra links enviados por desconhecidos por SMS ou mensagens.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Tópico 2 -->
+      <details class="topic-item" id="topico-2">
+        <summary class="topic-summary">
+          <div class="topic-title-box">
+            <span class="card-icon" role="img" aria-label="Ícone de chave">🔑</span>
+            <span>Tópico 2: Senhas Seguras</span>
+          </div>
+          <span class="topic-status-icon">Clique para abrir / fechar</span>
+        </summary>
+        <div class="topic-body">
+          <p>Sua senha é a chave da sua casa digital. Ela deve ser guardada em segredo!</p>
+          <ul>
+            <li><strong>Evite senhas fáceis:</strong> Não use datas de nascimento, nomes de netos ou sequências como "123456".</li>
+            <li><strong>Misture letras e números:</strong> Exemplo de senha boa: <em>CafeComLeite#2024</em>.</li>
+            <li><strong>Anote em local seguro:</strong> Se preferir anotar em um caderno, guarde-o em um local privado na sua casa e nunca tire foto dele.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Tópico 3 -->
+      <details class="topic-item" id="topico-3">
+        <summary class="topic-summary">
+          <div class="topic-title-box">
+            <span class="card-icon" role="img" aria-label="Ícone de banco">🏦</span>
+            <span>Tópico 3: Uso Seguro de Bancos e PIX</span>
+          </div>
+          <span class="topic-status-icon">Clique para abrir / fechar</span>
+        </summary>
+        <div class="topic-body">
+          <p>Os aplicativos de banco são seguros, mas você precisa tomar estes cuidados no dia a dia:</p>
+          <ul>
+            <li><strong>O banco não liga pedindo senhas:</strong> Nenhum funcionário de banco vai pedir sua senha ou pedir para você fazer um PIX de teste.</li>
+            <li><strong>Confira os dados do PIX:</strong> Antes de digitar sua senha, leia o nome da pessoa na tela e veja se o valor está correto.</li>
+            <li><strong>Em caso de dúvida:</strong> Feche o aplicativo e vá pessoalmente até sua agência ou peça ajuda a uma pessoa de sua extrema confiança.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Tópico 4 -->
+      <details class="topic-item" id="topico-4">
+        <summary class="topic-summary">
+          <div class="topic-title-box">
+            <span class="card-icon" role="img" aria-label="Ícone de telefone">📞</span>
+            <span>Tópico 4: Ligações Estranhas</span>
+          </div>
+          <span class="topic-status-icon">Clique para abrir / fechar</span>
+        </summary>
+        <div class="topic-body">
+          <p>Chamadas de telefone ainda são um dos meios mais comuns de tentativa de golpe.</p>
+          <ul>
+            <li><strong>Falsa central do banco:</strong> Se ligarem dizendo que sua conta foi invadida, desligue. Não passe nenhum dado e ligue você mesmo para o banco.</li>
+            <li><strong>Falso sequestro:</strong> Se ligarem dizendo que um parente está em perigo, desligue o telefone e ligue para esse parente logo em seguida.</li>
+          </ul>
+        </div>
+      </details>
+
+    </section>
+
+    <!-- Caixa de Regra Ouro -->
+    <section class="alert-box">
+      <h3>💡 A Regra de Ouro da Segurança:</h3>
+      <p>Na dúvida, nunca responda na hora. Pare, respire e converse com alguém da sua confiança antes de clicar, pagar ou passar dados pessoais.</p>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>Guia de Segurança Digital para a Terceira Idade</p>
+    <p><small>Este aplicativo foi desenvolvido para auxiliar e proteger nossos idosos na internet.</small></p>
+  </footer>
+
+  <!-- Script simples para controlar as ferramentas de acessibilidade -->
+  <script>
+    let currentFontScale = 1;
+
+    function changeFontSize(delta) {
+      currentFontScale += delta;
+      if (currentFontScale < 0.8) currentFontScale = 0.8;
+      if (currentFontScale > 1.6) currentFontScale = 1.6;
+      document.documentElement.style.setProperty('--font-scale', currentFontScale);
+    }
+
+    function resetFontSize() {
+      currentFontScale = 1;
+      document.documentElement.style.setProperty('--font-scale', currentFontScale);
+    }
+
+    function toggleContrast() {
+      document.body.classList.toggle('high-contrast');
+    }
+  </script>
+</body>
+</html>
